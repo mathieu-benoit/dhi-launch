@@ -5,7 +5,7 @@
 # workload, so learners run it directly, without `shell` or any --kit:
 #
 #   sbx run ghcr.io/mathieu-benoit/labsbx-dhi-launch:latest \
-#     -p 8085:8085 -p 5001:5001 --name dhi-launch
+#     -p 8085:8085 -p 5001:5001 -p 3030:3030 --name dhi-launch
 #
 # The members must be published registry references. The build records each
 # member's digest, so a published set never changes: a new version of a member
