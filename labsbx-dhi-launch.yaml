@@ -32,7 +32,7 @@ kits:
   - ref: docker.io/sbx/shell:latest
   # Labspace interface and VS Code (code-server). Provides `labspace`. Pinned to a
   # fixed version: bump it here to move the lab to a newer release of the kit.
-  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.15
+  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.16
   # Docker Scout CLI plugin, signed in with the host's sbx login. Provides `docker-scout`.
   - ref: docker.io/sbx/scout-cli:latest
   # This lab's content (sbx-kit/), which requires the two kits above.
