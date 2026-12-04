@@ -30,8 +30,9 @@ kits:
   # The workload: a plain shell sandbox on DHI with a Docker engine. The only
   # workload in the set (a set may have at most one).
   - ref: docker.io/sbx/shell:latest
-  # Labspace interface and VS Code (code-server). Provides `labspace`.
-  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:latest
+  # Labspace interface and VS Code (code-server). Provides `labspace`. Pinned to a
+  # fixed version: bump it here to move the lab to a newer release of the kit.
+  - ref: ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.15
   # Docker Scout CLI plugin, signed in with the host's sbx login. Provides `docker-scout`.
   - ref: docker.io/sbx/scout-cli:latest
   # This lab's content (sbx-kit/), which requires the two kits above.
