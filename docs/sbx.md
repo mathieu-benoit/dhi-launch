@@ -28,19 +28,20 @@ sbx settings set kit.allowedSources '["docker.io/","dhi.io/","ghcr.io/mathieu-be
 From an empty folder (`sbx run` mounts the current folder as the workspace), run the kit set:
 
 ```bash
-sbx run ghcr.io/mathieu-benoit/labsbx-dhi-launch:latest -p 8085:8085 -p 5001:5001 --name dhi-launch -d
+sbx run ghcr.io/mathieu-benoit/labsbx-dhi-launch:latest -p 8085:8085 -p 5001:5001 -p 3030:3030 --name dhi-launch -d
 ```
 
 This is the same as passing the three kits yourself onto `shell`:
 
 ```bash
-sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit docker.io/sbx/scout-cli:latest --kit ghcr.io/mathieu-benoit/labsbx-dhi-launch-mixin:latest -p 8085:8085 -p 5001:5001 --name dhi-launch -d
+sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit docker.io/sbx/scout-cli:latest --kit ghcr.io/mathieu-benoit/labsbx-dhi-launch-mixin:latest -p 8085:8085 -p 5001:5001 -p 3030:3030 --name dhi-launch -d
 ```
 
 The set pins the exact version of each kit it was built with, including `shell`, so it changes only when it is republished; passing the three `:latest` kits onto `shell` picks up each one's newest version. Use that form too to add the lab to another agent with a Docker engine (for example `sbx run claude --kit ...`): the set already carries a workload, so it can't be layered onto another one.
 
-Then open the interface on the host port that `sbx ports dhi-launch` lists for sandbox port `3030` (add `-p 3030:3030` to the command to always use http://localhost:3030).
+Then open the interface at http://localhost:3030.
 
+- `-p 3030:3030` publishes the Labspace interface on the same host port.
 - `-p 8085:8085` is required: the interface embeds the IDE at `http://localhost:8085`.
 - `-p 5001:5001` is for the lab's "App" tab (`http://localhost:5001`).
 - The lab's "Docker login" section isn't needed: the sandbox uses your host's `sbx login` for Docker Scout and for pulls from Docker Hub and `dhi.io`. For another private registry, store its credentials on your host with `sbx secret set --registry` (see [Registry credentials](https://docs.docker.com/ai/sandboxes/configuration/credentials/#registry-credentials)).
@@ -51,7 +52,7 @@ Then open the interface on the host port that `sbx ports dhi-launch` lists for s
 From a clone of this repository, you can run the local version of the content kit instead of the published one:
 
 ```bash
-sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit docker.io/sbx/scout-cli:latest --kit ./sbx-kit -p 8085:8085 -p 5001:5001 --name dhi-launch -d
+sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:latest --kit docker.io/sbx/scout-cli:latest --kit ./sbx-kit -p 8085:8085 -p 5001:5001 -p 3030:3030 --name dhi-launch -d
 ```
 
 `sbx` builds `./sbx-kit` on its own, so that local kit carries no lab content: the Labspace kit serves the clone's own `labspace/`, and `project/` is the folder on your machine, so your edits land in the clone. Run it from the clone, not from an empty folder. Add `--kit-arg devMode=true` to see markdown edits live.
